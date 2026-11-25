@@ -300,4 +300,77 @@ public class Main {
             System.out.println();
         }
     }
+
+    public static void useOfSocialNetworks(String[] pessoas, String[] redes, int[][] tempos) {
+        System.out.println("i) Use of social networks.");
+
+        int[] soma = new int[redes.length];
+        int[] utilizadores = new int[redes.length];
+        String[] redesOrdenadas = new String[redes.length];
+
+        int total = 0;
+
+        for (int j = 0; j < redes.length; j++) {
+            redesOrdenadas[j] = redes[j];
+        }
+
+        for (int i = 0; i < pessoas.length; i++) {
+            for (int j = 0; j < redes.length; j++) {
+                soma[j] += tempos[i][j];
+                total += tempos[i][j];
+
+                if (tempos[i][j] > 0) {
+                    utilizadores[j]++;
+                }
+            }
+        }
+
+        for (int i = 0; i < redes.length - 1; i++) {
+            for (int j = i + 1; j < redes.length; j++) {
+
+                boolean trocar = false;
+
+                if (soma[j] > soma[i]) {
+                    trocar = true;
+                } else if (soma[j] == soma[i]) {
+                    if (utilizadores[j] > utilizadores[i]) {
+                        trocar = true;
+                    } else if (utilizadores[j] == utilizadores[i]
+                            && redesOrdenadas[j].compareTo(redesOrdenadas[i]) < 0) {
+                        trocar = true;
+                    }
+                }
+
+                if (trocar) {
+                    int aux = soma[i];
+                    soma[i] = soma[j];
+                    soma[j] = aux;
+
+                    aux = utilizadores[i];
+                    utilizadores[i] = utilizadores[j];
+                    utilizadores[j] = aux;
+
+                    String auxNome = redesOrdenadas[i];
+                    redesOrdenadas[i] = redesOrdenadas[j];
+                    redesOrdenadas[j] = auxNome;
+                }
+            }
+        }
+
+        for (int i = 0; i < redes.length; i++) {
+            double percentagem = (double) soma[i] / total * 100;
+            int estrelas = (int) Math.round(percentagem / 5);
+
+            System.out.printf("%-12s |", redesOrdenadas[i]);
+
+            for (int j = 0; j < estrelas; j++) {
+                System.out.print("*");
+            }
+
+            System.out.printf(" %6.2f%%%n", percentagem);
+        }
+
+        System.out.println("             +----+----+----+----+");
+        System.out.println("             %    25   50   75   100");
+    }
 }
