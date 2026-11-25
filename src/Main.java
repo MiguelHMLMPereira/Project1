@@ -1,9 +1,11 @@
 import java.util.Scanner;
+import java.io.FileNotFoundException
+import java.io.File
 
 public class Main {
 
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
+    public static void main(String[] args) throws FileNotFoundException  {
+        Scanner sc = new Scanner(new File("dados.txt"));
 
         String[] pessoas = lerNomes(sc);
 
