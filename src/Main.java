@@ -39,6 +39,10 @@ public class Main {
 
         mostrarPerfilDeUtilizador(pessoas, tempos);
 
+        System.out.println();
+
+        mostrarUsoDeRedeSocial(pessoas,redes,tempos);
+
     }
 
     //ler uma linha com os nomes separados por virgula e devolve um array com os nomes.
@@ -301,7 +305,7 @@ public class Main {
         }
     }
 
-    public static void useOfSocialNetworks(String[] pessoas, String[] redes, int[][] tempos) {
+    public static void mostrarUsoDeRedeSocial(String[] pessoas, String[] redes, int[][] tempos) {
         System.out.println("i) Use of social networks.");
 
         int[] soma = new int[redes.length];
