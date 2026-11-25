@@ -377,4 +377,46 @@ public class Main {
         System.out.println("             +----+----+----+----+");
         System.out.println("             %    25   50   75   100");
     }
+
+    public static int calcularDiferenca(int[] linha) {
+    int max = linha[0];
+    int min = linha[0];
+ 
+    for (int i = 1; i < linha.length; i++) {
+        if (linha[i] > max) {
+            max = linha[i];
+        }
+        if (linha[i] < min) {
+            min = linha[i];
+        }
+    }
+    return max - min;
+}
+ 
+public static void mostrarMaisEquilibrados(String[] pessoas, int[][] tempos) {
+    int[] diferencas = new int[tempos.length];
+    int menor = Integer.MAX_VALUE;
+ 
+    for (int p = 0; p < tempos.length; p++) {
+        diferencas[p] = calcularDiferenca(tempos[p]);
+        if (diferencas[p] < menor) {
+            menor = diferencas[p];
+        }
+    }
+ 
+    System.out.println("j) Most balanced users");
+    System.out.print("{");
+ 
+    boolean primeiro = true;
+    for (int p = 0; p < pessoas.length; p++) {
+        if (diferencas[p] == menor) {
+            if (!primeiro) {
+                System.out.print(", ");
+            }
+            System.out.print("\"" + pessoas[p] + "\"");
+            primeiro = false;
+        }
+    }
+    System.out.println("}");
+}
 }
