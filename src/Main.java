@@ -43,6 +43,10 @@ public class Main {
 
         mostrarUsoDeRedeSocial(pessoas,redes,tempos);
 
+        System.out.println();
+
+        mostrarMaisEquilibrados(pessoas,tempos);
+
     }
 
     //ler uma linha com os nomes separados por virgula e devolve um array com os nomes.
