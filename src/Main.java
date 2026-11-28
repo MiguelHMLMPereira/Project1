@@ -1,8 +1,4 @@
-import java.util.Scanner;
-import java.io.FileNotFoundException;
-import java.io.File;
-
-public class Main {
+{
 
     public static void main(String[] args) throws FileNotFoundException  {
         Scanner sc = new Scanner(new File("dados.txt"));
@@ -48,10 +44,9 @@ public class Main {
         System.out.println();
 
         mostrarMaisEquilibrados(pessoas,tempos);
-
+        sc.close();
     }
 
-    //ler uma linha com os nomes separados por virgula e devolve um array com os nomes.
 
     public static String[] lerNomes(Scanner ler) {
         String linha = ler.nextLine();
@@ -113,7 +108,7 @@ public class Main {
 
             double media = (double) soma / tempos[l].length;
 
-            System.out.printf("%-13s:   %d min (%.1f min average/network)%n", pessoas[l], soma, media);
+            System.out.printf("%-13s:   %d min (%5.1f min average/network)%n", pessoas[l], soma, media);
         }
 
     }
@@ -128,7 +123,7 @@ public class Main {
 
             for (int i = 1; i < pessoas.length; i++) {
 
-                if (tempos[i][n] >= maior) {
+                if (tempos[i][n] > maior) {
 
                     maior = tempos[i][n];
                 }
@@ -138,7 +133,7 @@ public class Main {
             System.out.printf("%-13s: ", redes[n]);
 
             for (int o = 0; o < pessoas.length; o++) {
-                if (tempos[o][n] >= maior) {
+                if (tempos[o][n] == maior) {
                     System.out.printf("\"%s\" ", pessoas[o]);
                 }
             }
@@ -159,27 +154,33 @@ public class Main {
 
         }
 
-        return soma / contador;
+        return (double) soma / contador;
     }
 
     public static void mostrarAcimaDaMedia(String[] pessoas, int[][] tempos) {
-
         System.out.println("e) Users consistently above average");
 
-        int contador = 0;
+        int numRedes = tempos[0].length;
+        double[] mediasRedes = new double[numRedes];
 
-        for (int i = 0; i < pessoas.length; i++) {
-
-            int soma = 0;
-
-            for (int j = 0; j < tempos[i].length; j++) {
-
-                soma += tempos[i][j];
+        for (int j = 0; j < numRedes; j++) {
+            int somaRede = 0;
+            for (int i = 0; i < pessoas.length; i++) {
+                somaRede += tempos[i][j];
             }
+            mediasRedes[j] = (double) somaRede / pessoas.length;
+        }
 
-            double media = soma / tempos[i].length;
-
-            if (media > mostrarMediaGeral(tempos)) {
+        int contador = 0;
+        for (int i = 0; i < pessoas.length; i++) {
+            boolean acimaEmTodas = true;
+            for (int j = 0; j < numRedes; j++) {
+                if (tempos[i][j] <= mediasRedes[j]) {
+                    acimaEmTodas = false;
+                    break;
+                }
+            }
+            if (acimaEmTodas) {
                 System.out.printf("\"%s\"%n", pessoas[i]);
                 contador++;
             }
@@ -187,7 +188,6 @@ public class Main {
 
         if (contador == 0) {
             System.out.println("none");
-
         }
     }
 
@@ -205,16 +205,15 @@ public class Main {
                 }
             }
 
-            System.out.printf("%-12s: [", pessoas[i2]);
+            System.out.printf("%-12s: ", pessoas[i2]);
 
             for (int j2 = 0; j2 < redes.length; j2++) {
                 if (tempos[i2][j2] == a) {
-                    System.out.printf("%s", redes[j2]);
-
+                    System.out.printf("[%s] ", redes[j2]);
                 }
             }
 
-            System.out.println("]");
+            System.out.println();
         }
     }
 
@@ -396,7 +395,8 @@ public class Main {
                 min = linha[i];
             }
         }
-        return max - min;
+        int diferenca = max-min;
+        return diferenca;
     }
 
     public static void mostrarMaisEquilibrados(String[] pessoas, int[][] tempos) {
