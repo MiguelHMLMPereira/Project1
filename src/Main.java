@@ -157,7 +157,7 @@
         return (double) soma / contador;
     }
 
-    public static void mostrarAcimaDaMedia(String[] pessoas, int[][] tempos) {
+   public static void mostrarAcimaDaMedia(String[] pessoas, int[][] tempos) {
         System.out.println("e) Users consistently above average");
 
         int numRedes = tempos[0].length;
@@ -177,7 +177,6 @@
             for (int j = 0; j < numRedes; j++) {
                 if (tempos[i][j] <= mediasRedes[j]) {
                     acimaEmTodas = false;
-                    break;
                 }
             }
             if (acimaEmTodas) {
