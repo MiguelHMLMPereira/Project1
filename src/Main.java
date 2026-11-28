@@ -1,6 +1,6 @@
 import java.util.Scanner;
-import java.io.FileNotFoundException
-import java.io.File
+import java.io.FileNotFoundException;
+import java.io.File;
 
 public class Main {
 
@@ -111,7 +111,7 @@ public class Main {
                 soma = soma + tempos[l][m];
             }
 
-            double media = soma / tempos[l].length;
+            double media = (double) soma / tempos[l].length;
 
             System.out.printf("%-13s:   %d min (%.1f min average/network)%n", pessoas[l], soma, media);
         }
